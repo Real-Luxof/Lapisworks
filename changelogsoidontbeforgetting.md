@@ -447,8 +447,7 @@ Only the devs who can keep up with me...
 # 1.5.8.6
 ### Additions
 - Config options to have Deposit Media and Withdraw Media work on players
-- Crash with Heirophantics
-- Disenchant pattern
+- Disenchantment of self patterns
 - Enchanted Buk (and its entry)
 - Spell Circles weren't working
 ### Changes
@@ -467,6 +466,10 @@ Only the devs who can keep up with me...
 ### Interop
 - Hextended
   - You may now modify how much ambit an Amel Orb gives around the stored position from the config
+- HexConnect (meaning Forge)
+  - Chalk still doesn't connect properly, and ChalkWithPattern will crash your game apparently.
+  - Sorry, these bugs are kind of anomalous.
+  - Deposit Media should work with Oneironaut without crashing now though!
 # 1.5.8.7
 ### Additions
 - Collar stuff
