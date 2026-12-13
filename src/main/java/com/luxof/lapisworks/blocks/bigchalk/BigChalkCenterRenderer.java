@@ -122,13 +122,6 @@ public class BigChalkCenterRenderer implements BlockEntityRenderer<BigChalkCente
         vc.vertex(posMat, 2f, y*5, 2f).color(255, 255, 255, 255).texture(uv[2], uv[3]).overlay(overlay).light(useLight).normal(normMat, 0f, 1f, 0f).next();
         vc.vertex(posMat, 2f, y*5, -1f).color(255, 255, 255, 255).texture(uv[2], uv[1]).overlay(overlay).light(useLight).normal(normMat, 0f, 1f, 0f).next();
 
-        // 6-point star
-        uv = getUVOfSprite(4);
-        vc.vertex(posMat, -1f, y*6, -1f).color(255, 255, 255, 255).texture(uv[0], uv[1]).overlay(overlay).light(useLight).normal(normMat, 0f, 1f, 0f).next();
-        vc.vertex(posMat, -1f, y*6, 2f).color(255, 255, 255, 255).texture(uv[0], uv[3]).overlay(overlay).light(useLight).normal(normMat, 0f, 1f, 0f).next();
-        vc.vertex(posMat, 2f, y*6, 2f).color(255, 255, 255, 255).texture(uv[2], uv[3]).overlay(overlay).light(useLight).normal(normMat, 0f, 1f, 0f).next();
-        vc.vertex(posMat, 2f, y*6, -1f).color(255, 255, 255, 255).texture(uv[2], uv[1]).overlay(overlay).light(useLight).normal(normMat, 0f, 1f, 0f).next();
-
         if (chalk.getPattern() == null) {
             matrices.pop();
             return;
