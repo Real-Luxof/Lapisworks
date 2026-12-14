@@ -18,11 +18,7 @@ import static com.luxof.lapisworks.Lapisworks.getFacingWithRespectToDown;
 
 import java.util.List;
 
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockRenderType;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.BlockWithEntity;
-import net.minecraft.block.Blocks;
+import net.minecraft.block.*;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityTicker;
 import net.minecraft.block.entity.BlockEntityType;
@@ -42,11 +38,21 @@ import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.shape.VoxelShape;
+import net.minecraft.util.shape.VoxelShapes;
+import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 
 import org.jetbrains.annotations.Nullable;
 
 public class Ritus extends BlockWithEntity {
+    public static final VoxelShape DOWN_SHAPE;
+    public static final VoxelShape UP_SHAPE;
+    public static final VoxelShape WEST_SHAPE;
+    public static final VoxelShape NORTH_SHAPE;
+    public static final VoxelShape EAST_SHAPE;
+    public static final VoxelShape SOUTH_SHAPE;
+
     private final boolean castAsStarter;
     public Ritus(boolean castAsStarter) {
         super(
@@ -172,5 +178,71 @@ public class Ritus extends BlockWithEntity {
         }
 
         return ActionResult.PASS;
+    }
+
+    @Override
+    public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
+        switch (state.get(ATTACHED)) {
+            case DOWN -> {
+                return DOWN_SHAPE;
+            }
+            case UP -> {
+                return UP_SHAPE;
+            }
+            case WEST -> {
+                return WEST_SHAPE;
+            }
+            case NORTH -> {
+                return NORTH_SHAPE;
+            }
+            case EAST -> {
+                return EAST_SHAPE;
+            }
+            case SOUTH -> {
+                return SOUTH_SHAPE;
+            }
+            default -> {
+                return DOWN_SHAPE;
+            }
+        }
+    }
+
+    static {
+        DOWN_SHAPE = VoxelShapes.union(
+                Block.createCuboidShape(4, 0, 0, 12, 3, 16),
+                Block.createCuboidShape(0,0,4,4,3,12),
+                Block.createCuboidShape(12,0,4,16,3,12),
+                Block.createCuboidShape(0,3,0,16,8,16)
+        );
+        UP_SHAPE = VoxelShapes.union(
+                Block.createCuboidShape(4, 13, 0, 12, 16, 16),
+                Block.createCuboidShape(0,13,4,4,16,12),
+                Block.createCuboidShape(12,13,4,16,16,12),
+                Block.createCuboidShape(0,8,0,16,13,16)
+        );
+        WEST_SHAPE = VoxelShapes.union(
+                Block.createCuboidShape(0, 0, 4, 3, 16, 12),
+                Block.createCuboidShape(0,4,0,3,12,4),
+                Block.createCuboidShape(0,4,12,3,12,16),
+                Block.createCuboidShape(3,0,0,8,16,16)
+        );
+        NORTH_SHAPE = VoxelShapes.union(
+                Block.createCuboidShape(4, 0, 0, 12, 16, 3),
+                Block.createCuboidShape(0,4,0,4,12,3),
+                Block.createCuboidShape(12,4,0,16,12,3),
+                Block.createCuboidShape(0,0,3,16,16,8)
+        );
+        EAST_SHAPE = VoxelShapes.union(
+                Block.createCuboidShape(13, 0, 4, 16, 16, 12),
+                Block.createCuboidShape(13,4,0,16,12,4),
+                Block.createCuboidShape(13,4,12,16,12,16),
+                Block.createCuboidShape(8,0,0,13,16,16)
+        );
+        SOUTH_SHAPE = VoxelShapes.union(
+                Block.createCuboidShape(4, 0, 13, 12, 16, 16),
+                Block.createCuboidShape(0,4,13,4,12,16),
+                Block.createCuboidShape(12,4,13,16,12,16),
+                Block.createCuboidShape(0,0,8,16,16,13)
+        );
     }
 }
