@@ -1,6 +1,6 @@
 {
 	"parent": "lapisworks:block/media_condenser_unit",
 	"textures": {
-		"side": "lapisworks:block/media_condenser_unit/blank"
+		"0": "lapisworks:block/media_condenser_unit/blank"
 	}
 }
