@@ -170,9 +170,14 @@ public class LapisworksClient implements ClientModInitializer {
             BigChalkCenterRenderer::new
         );
         BlockEntityRendererFactories.register(
-            ModBlocks.MIND_ENTITY_TYPE,
-            MindRenderer::new
+                ModBlocks.MIND_ENTITY_TYPE,
+                MindRenderer::new
         );
+        BlockEntityRendererFactories.register(
+                ModBlocks.MEDIA_CONDENSER_ENTITY_TYPE,
+                MediaCondenserRenderer::new
+        );
+
 
         ScryingOverlaysClient.addOverlays();
 

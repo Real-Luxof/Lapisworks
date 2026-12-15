@@ -40,7 +40,7 @@ public class MindRenderer implements BlockEntityRenderer<MindEntity> {
 
     @Override
     public void render(MindEntity entity, float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light, int overlay) {
-        float progress = Math.max(Math.min(entity.mindCompletion / 100f, 1f), 0f);
+        float progress = Math.max(Math.min(entity.mindCompletion / 100f, 1f), 0f); // clamped just so you dont see the atlas at weird values
         if (progress == 0.0) return;
         float fluidHeight = (2 + 12 * progress) / 16f;
 

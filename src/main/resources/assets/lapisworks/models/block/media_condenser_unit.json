@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "lapisworks:block/media_condenser_unit/bottom",
+    "side": "lapisworks:block/media_condenser_unit/side",
+    "top": "lapisworks:block/media_condenser_unit/top"
+  }
+}
