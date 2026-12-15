@@ -2,14 +2,8 @@ package com.luxof.lapisworks.blocks.entities;
 
 import at.petrak.hexcasting.api.misc.MediaConstants;
 import at.petrak.hexcasting.fabric.cc.HexCardinalComponents;
-
-import com.luxof.lapisworks.blocks.Mind;
 import com.luxof.lapisworks.init.ModBlocks;
 import com.luxof.lapisworks.mixinsupport.ArtMindInterface;
-
-import java.util.ArrayList;
-import java.util.List;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
@@ -22,8 +16,10 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
-
 import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class MindEntity extends BlockEntity {
     public float mindCompletion = 0f;
@@ -96,11 +92,6 @@ public class MindEntity extends BlockEntity {
         MindEntity blockEntity = (MindEntity)bEnt; // do this or function signature doesn't match???
 
         if (blockEntity.mindCompletion < 100.0f) { blockEntity.consumeVillagerMinds(world, pos); }
-
-        int shouldBeAtState = computeFilledState(blockEntity.mindCompletion);
-        if (state.get(Mind.FILLED) != shouldBeAtState) {
-            world.setBlockState(pos, state.with(Mind.FILLED, shouldBeAtState));
-        }
 
         blockEntity.markDirty();
         world.updateListeners(pos, state, state, Block.NOTIFY_ALL);
