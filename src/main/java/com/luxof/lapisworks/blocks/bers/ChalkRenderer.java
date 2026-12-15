@@ -82,10 +82,10 @@ public class ChalkRenderer implements BlockEntityRenderer<ChalkEntity> {
 
         float[] uv = getUV(chalk.sidesAreChalk);
 
-        doVert(vc.vertex(posMat, 0, y, 0), uv[0], uv[1], overlay, light, normMat);
-        doVert(vc.vertex(posMat, 0, y, 1), uv[0], uv[3], overlay, light, normMat);
-        doVert(vc.vertex(posMat, 1, y, 1), uv[2], uv[3], overlay, light, normMat);
-        doVert(vc.vertex(posMat, 1, y, 0), uv[2], uv[1], overlay, light, normMat);
+        doVert(vc.vertex(posMat, 0, y, 0), uv[0], uv[1], overlay, useLight, normMat);
+        doVert(vc.vertex(posMat, 0, y, 1), uv[0], uv[3], overlay, useLight, normMat);
+        doVert(vc.vertex(posMat, 1, y, 1), uv[2], uv[3], overlay, useLight, normMat);
+        doVert(vc.vertex(posMat, 1, y, 0), uv[2], uv[1], overlay, useLight, normMat);
 
         matrices.pop();
     }
