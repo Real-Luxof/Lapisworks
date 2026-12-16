@@ -11,13 +11,14 @@ import net.minecraft.client.render.block.entity.BlockEntityRendererFactory;
 import net.minecraft.client.texture.Sprite;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.screen.PlayerScreenHandler;
+import net.minecraft.util.Identifier;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
 import static com.luxof.lapisworks.Lapisworks.id;
 
 public class MindRenderer implements BlockEntityRenderer<MindEntity> {
-
+    private static final Identifier TEXTURE = id("block/mind/mind_juice");
     public MindRenderer(BlockEntityRendererFactory.Context ctx) {}
 
     private void doVert(
@@ -46,7 +47,7 @@ public class MindRenderer implements BlockEntityRenderer<MindEntity> {
 
         Sprite sprite = MinecraftClient.getInstance()
                 .getSpriteAtlas(PlayerScreenHandler.BLOCK_ATLAS_TEXTURE)
-                .apply(id("block/mind/mind_juice"));
+                .apply(TEXTURE);
         float minU = sprite.getMinU();
         float minV = sprite.getMinV();
         float maxU = sprite.getMaxU();
