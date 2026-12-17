@@ -1,0 +1,7 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "lapisworks:item/collar",
+    "layer1": "lapisworks:item/collar_bell"
+  }
+}
