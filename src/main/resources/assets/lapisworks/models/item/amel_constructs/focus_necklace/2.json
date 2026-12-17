@@ -4,13 +4,5 @@
 	"parent": "item/generated",
 	"textures": {
 		"layer0": "lapisworks:item/focus_necklace2"
-	},
-	"display": {
-		"thirdperson_righthand": {
-			"translation": [-2.5, 5, 1.5]
-		},
-		"thirdperson_lefthand": {
-			"translation": [2.5, 5, 1.5]
-		}
 	}
 }

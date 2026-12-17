@@ -29,16 +29,7 @@ import static com.luxof.lapisworks.LapisworksIDs.ROBBIES_EXALT_PACKET;
 import static com.luxof.lapisworks.LapisworksIDs.SEND_PWSHAPE_PATS;
 import static com.luxof.lapisworks.LapisworksIDs.SEND_SENT;
 import static com.luxof.lapisworks.LapisworksIDs.UNLOCK_SHIT_FOR_HEXCESSIBLE;
-import static com.luxof.lapisworks.init.ModItems.AMEL_JAR;
-import static com.luxof.lapisworks.init.ModItems.COLLAR;
-import static com.luxof.lapisworks.init.ModItems.COLLAR_WITH_MODEL;
-import static com.luxof.lapisworks.init.ModItems.FOCUS_NECKLACE;
-import static com.luxof.lapisworks.init.ModItems.FOCUS_NECKLACE2;
-import static com.luxof.lapisworks.init.ModItems.FOCUS_NECKLACE2_WORN;
-import static com.luxof.lapisworks.init.ModItems.FOCUS_NECKLACE_WORN;
-import static com.luxof.lapisworks.init.ModItems.IRON_SWORD;
-import static com.luxof.lapisworks.init.ModItems.TOTEM_NECKLACE;
-import static com.luxof.lapisworks.init.ModItems.TOTEM_NECKLACE_WORN;
+import static com.luxof.lapisworks.init.ModItems.*;
 import static com.luxof.lapisworks.init.ThemConfigFlags.chosenFlags;
 
 import dev.emi.trinkets.api.client.TrinketRendererRegistry;
@@ -146,7 +137,7 @@ public class LapisworksClient implements ClientModInitializer {
         );
         TrinketRendererRegistry.registerRenderer(
             TOTEM_NECKLACE,
-            new NecklaceTrinketRenderer(new ItemStack(TOTEM_NECKLACE_WORN))
+            new NecklaceTrinketRenderer(new ItemStack(TOTEM_NECKLACE_FLOATY_DISPLAY))
         );
         TrinketRendererRegistry.registerRenderer(
             COLLAR,

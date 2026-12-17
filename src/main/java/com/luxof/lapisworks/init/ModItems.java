@@ -82,9 +82,8 @@ public class ModItems {
     public static final Item COLLAR_BELL = new Item(unstackable);
 
     public static final Item TOTEM_NECKLACE_FLOATY_DISPLAY = new Item(unstackable);
-    public static final Item TOTEM_NECKLACE_WORN = new Item(unstackable);
-    public static final FocusNecklace FOCUS_NECKLACE_WORN = new FocusNecklace(unstackable);
-    public static final FocusNecklace FOCUS_NECKLACE2_WORN = new FocusNecklace(unstackable);
+    public static final Item FOCUS_NECKLACE_WORN = new Item(unstackable);
+    public static final Item FOCUS_NECKLACE2_WORN = new Item(unstackable);
 
     private static <ANY extends Object> List<Pair<String, Item>> mapOf(
         @SuppressWarnings("unchecked") ANY... stuff
@@ -162,7 +161,6 @@ public class ModItems {
         "collar_with_model", COLLAR_WITH_MODEL,
         "collar_bell", COLLAR_BELL,
         "totem_necklace_floaty_display", TOTEM_NECKLACE_FLOATY_DISPLAY,
-        "totem_necklace_worn", TOTEM_NECKLACE_WORN,
         "amel_constructs/focus_necklace/1_worn", FOCUS_NECKLACE_WORN,
         "amel_constructs/focus_necklace/2_worn", FOCUS_NECKLACE2_WORN
     );
