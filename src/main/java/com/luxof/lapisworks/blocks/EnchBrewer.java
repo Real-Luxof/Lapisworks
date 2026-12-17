@@ -19,10 +19,8 @@ import net.minecraft.world.World;
 
 public class EnchBrewer extends AbstractBrewer {
     public static final VoxelShape SHAPE = VoxelShapes.union(
-        Block.createCuboidShape(1, 0, 1, 15, 2, 15),
-        Block.createCuboidShape(7, 0, 7, 9, 14, 9),
-        Block.createCuboidShape(3, 11, 3, 5, 13, 13),
-        Block.createCuboidShape(5, 11, 7, 13, 13, 9)
+            Block.createCuboidShape(1, 0, 1, 15, 2, 15),
+            Block.createCuboidShape(7, 0, 7, 9, 14, 9)
     );
 
     public EnchBrewer() {
