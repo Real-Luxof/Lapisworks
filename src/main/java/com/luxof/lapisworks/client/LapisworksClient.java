@@ -4,55 +4,27 @@ import com.luxof.lapisworks.Lapisworks;
 import com.luxof.lapisworks.blocks.bers.*;
 import com.luxof.lapisworks.blocks.bigchalk.BigChalkCenterRenderer;
 import com.luxof.lapisworks.blocks.bigchalk.BigChalkPart;
-import com.luxof.lapisworks.client.trinkets.*;
-import com.luxof.lapisworks.collar.CollarItemRenderer;
-import com.luxof.lapisworks.init.*;
+import com.luxof.lapisworks.client.trinkets.CollarTrinketRenderer;
+import com.luxof.lapisworks.client.trinkets.JarTrinketRenderer;
+import com.luxof.lapisworks.client.trinkets.NecklaceTrinketRenderer;
+import com.luxof.lapisworks.collar.additions.BellCollarAddition;
+import com.luxof.lapisworks.init.LapisParticles;
+import com.luxof.lapisworks.init.ModBlocks;
+import com.luxof.lapisworks.init.ModScreens;
 import com.luxof.lapisworks.interop.hexcessible.LapiscessibleInterface;
 import com.luxof.lapisworks.interop.hextended.items.AmelOrb;
+import com.luxof.lapisworks.items.Collar;
 import com.luxof.lapisworks.mixinsupport.AcceleratableEntity;
 import com.luxof.lapisworks.mixinsupport.EnchSentInterface;
-
-import static com.luxof.lapisworks.Lapisworks.FULL_HEXICAL_INTEROP;
-import static com.luxof.lapisworks.Lapisworks.HEXAL_INTEROP;
-import static com.luxof.lapisworks.Lapisworks.HEXCESSIBLE_INTEROP;
-import static com.luxof.lapisworks.Lapisworks.HIEROPHANTICS_INTEROP;
-import static com.luxof.lapisworks.Lapisworks.dim;
-import static com.luxof.lapisworks.Lapisworks.err;
-import static com.luxof.lapisworks.Lapisworks.id;
-import static com.luxof.lapisworks.Lapisworks.log;
-import static com.luxof.lapisworks.Lapisworks.nullConfigFlags;
-import static com.luxof.lapisworks.LapisworksIDs.APPLY_PULL_FOR_TIME;
-import static com.luxof.lapisworks.LapisworksIDs.DOWSE_RESULT;
-import static com.luxof.lapisworks.LapisworksIDs.DOWSE_TS;
-import static com.luxof.lapisworks.LapisworksIDs.GIB_DUST;
-import static com.luxof.lapisworks.LapisworksIDs.ROBBIES_EXALT_PACKET;
-import static com.luxof.lapisworks.LapisworksIDs.SEND_PWSHAPE_PATS;
-import static com.luxof.lapisworks.LapisworksIDs.SEND_SENT;
-import static com.luxof.lapisworks.LapisworksIDs.UNLOCK_SHIT_FOR_HEXCESSIBLE;
-import static com.luxof.lapisworks.init.ModItems.AMEL_JAR;
-import static com.luxof.lapisworks.init.ModItems.COLLAR;
-import static com.luxof.lapisworks.init.ModItems.COLLAR_WITH_MODEL;
-import static com.luxof.lapisworks.init.ModItems.FOCUS_NECKLACE;
-import static com.luxof.lapisworks.init.ModItems.FOCUS_NECKLACE2;
-import static com.luxof.lapisworks.init.ModItems.FOCUS_NECKLACE2_WORN;
-import static com.luxof.lapisworks.init.ModItems.FOCUS_NECKLACE_WORN;
-import static com.luxof.lapisworks.init.ModItems.IRON_SWORD;
-import static com.luxof.lapisworks.init.ModItems.TOTEM_NECKLACE;
-import static com.luxof.lapisworks.init.ModItems.TOTEM_NECKLACE_WORN;
-import static com.luxof.lapisworks.init.ThemConfigFlags.chosenFlags;
-
 import dev.emi.trinkets.api.client.TrinketRendererRegistry;
-
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
-
 import net.minecraft.block.Block;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.item.ModelPredicateProviderRegistry;
@@ -69,8 +41,12 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
-
 import vazkii.patchouli.api.PatchouliAPI;
+
+import static com.luxof.lapisworks.Lapisworks.*;
+import static com.luxof.lapisworks.LapisworksIDs.*;
+import static com.luxof.lapisworks.init.ModItems.*;
+import static com.luxof.lapisworks.init.ThemConfigFlags.chosenFlags;
 
 public class LapisworksClient implements ClientModInitializer {
     public Vec3d bufferSentinelPos = null;
@@ -146,7 +122,7 @@ public class LapisworksClient implements ClientModInitializer {
         );
         TrinketRendererRegistry.registerRenderer(
             TOTEM_NECKLACE,
-            new NecklaceTrinketRenderer(new ItemStack(TOTEM_NECKLACE_WORN))
+            new NecklaceTrinketRenderer(new ItemStack(TOTEM_NECKLACE_FLOATY_DISPLAY))
         );
         TrinketRendererRegistry.registerRenderer(
             COLLAR,
@@ -169,6 +145,15 @@ public class LapisworksClient implements ClientModInitializer {
             ModBlocks.BIG_CHALK_CENTER_ENTITY_TYPE,
             BigChalkCenterRenderer::new
         );
+        BlockEntityRendererFactories.register(
+                ModBlocks.MIND_ENTITY_TYPE,
+                MindRenderer::new
+        );
+        BlockEntityRendererFactories.register(
+                ModBlocks.MEDIA_CONDENSER_ENTITY_TYPE,
+                MediaCondenserRenderer::new
+        );
+
 
         ScryingOverlaysClient.addOverlays();
 
@@ -177,6 +162,8 @@ public class LapisworksClient implements ClientModInitializer {
         });
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.MIND_BLOCK, RenderLayer.getTranslucent());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TUNEABLE_AMETHYST, RenderLayer.getCutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.RITUS, RenderLayer.getCutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.ENCH_BREWER, RenderLayer.getCutout());
 
         KeyEvents.staticInit();
         ClientTickEvents.END_CLIENT_TICK.register(KeyEvents::endClientTick);
@@ -311,14 +298,18 @@ public class LapisworksClient implements ClientModInitializer {
         });
 
 
-        BuiltinItemRendererRegistry.INSTANCE.register(COLLAR, new CollarItemRenderer());
         ColorProviderRegistry.ITEM.register(
-            (stack, tint) -> switch (tint) {
-                case 0 -> COLLAR.getColor(stack);
-                case 1 -> dim(COLLAR.getColor(stack));
-                default -> 0x808080;
-            },
-            COLLAR_WITH_MODEL
+            (stack, tint) -> tint == 0 ? COLLAR.getColor(stack) : 0xffffff,
+            COLLAR
+        );
+
+        ModelPredicateProviderRegistry.register( // similar to how the focus overlay is done
+                COLLAR,
+                Collar.BELL_PRED,
+                (stack, world, entity, seed) -> {
+                    if (COLLAR.hasAddition(stack, BellCollarAddition.ID)) return 1;
+                    return 0;
+                }
         );
     }
 

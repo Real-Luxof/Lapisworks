@@ -15,6 +15,7 @@ import com.luxof.lapisworks.collar.LapisCollarAddition;
 import com.luxof.lapisworks.collar.LapisCollarAdditions;
 import com.luxof.lapisworks.collar.additions.FocusCollarAddition;
 
+import static com.luxof.lapisworks.Lapisworks.id;
 import static com.luxof.lapisworks.Lapisworks.trinketEquipped;
 import static com.luxof.lapisworks.init.ModItems.COLLAR;
 
@@ -53,6 +54,7 @@ import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
 public class Collar extends Item implements DyeableItem, IotaHolderItem, Trinket {
+    public static final Identifier BELL_PRED = id("has_bell");
 
     public Collar() {
         super(

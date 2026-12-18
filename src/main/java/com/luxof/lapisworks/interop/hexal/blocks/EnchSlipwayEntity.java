@@ -29,8 +29,6 @@ public class EnchSlipwayEntity extends BlockEntity {
     }
 
     private long nextSpawnTick = 0;
-    @Nullable
-    protected Integer degrees = null;
     // for your @Override needs
     private Box pushBox = Box.of(this.pos.toCenterPos(), 20.0, 20.0, 20.0);
     protected Box getPushBox() { return pushBox; }
@@ -98,15 +96,12 @@ public class EnchSlipwayEntity extends BlockEntity {
     public void writeNbt(NbtCompound nbt) {
         super.writeNbt(nbt);
         nbt.putLong("nextSpawnTick", nextSpawnTick);
-        if (degrees != null) nbt.putInt("degrees", degrees);
     }
 
     @Override
     public void readNbt(NbtCompound nbt) {
         super.readNbt(nbt);
         nextSpawnTick = nbt.getLong("nextSpawnTick");
-        if (nbt.contains("degrees")) degrees = nbt.getInt("degrees");
-        else degrees = null;
     }
 
     @Override @Nullable

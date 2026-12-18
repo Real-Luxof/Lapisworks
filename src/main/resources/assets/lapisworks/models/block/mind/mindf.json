@@ -1,6 +1,0 @@
-{
-    "parent": "lapisworks:block/mind/minde",
-    "textures": {
-        "9": "lapisworks:block/mind/mind"
-    }
-}
