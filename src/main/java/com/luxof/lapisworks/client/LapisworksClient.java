@@ -169,6 +169,15 @@ public class LapisworksClient implements ClientModInitializer {
             ModBlocks.BIG_CHALK_CENTER_ENTITY_TYPE,
             BigChalkCenterRenderer::new
         );
+        BlockEntityRendererFactories.register(
+                ModBlocks.MIND_ENTITY_TYPE,
+                MindRenderer::new
+        );
+        BlockEntityRendererFactories.register(
+                ModBlocks.MEDIA_CONDENSER_ENTITY_TYPE,
+                MediaCondenserRenderer::new
+        );
+
 
         ScryingOverlaysClient.addOverlays();
 
@@ -177,6 +186,7 @@ public class LapisworksClient implements ClientModInitializer {
         });
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.MIND_BLOCK, RenderLayer.getTranslucent());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TUNEABLE_AMETHYST, RenderLayer.getCutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.RITUS, RenderLayer.getCutout());
 
         KeyEvents.staticInit();
         ClientTickEvents.END_CLIENT_TICK.register(KeyEvents::endClientTick);

@@ -1,16 +1,8 @@
 package com.luxof.lapisworks.blocks.entities;
 
 import at.petrak.hexcasting.api.misc.MediaConstants;
-
-import com.luxof.lapisworks.blocks.MediaCondenser;
 import com.luxof.lapisworks.init.ModBlocks;
 import com.luxof.lapisworks.media.LinkableMediaBlock;
-
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-import java.util.stream.Stream;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
@@ -20,8 +12,12 @@ import net.minecraft.network.packet.Packet;
 import net.minecraft.network.packet.s2c.play.BlockEntityUpdateS2CPacket;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
-
 import org.jetbrains.annotations.Nullable;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Stream;
 
 public class MediaCondenserEntity extends BlockEntity implements LinkableMediaBlock {
     public MediaCondenserEntity(BlockPos pos, BlockState state) {
@@ -32,20 +28,7 @@ public class MediaCondenserEntity extends BlockEntity implements LinkableMediaBl
     public long mediaCap = MediaConstants.DUST_UNIT * 64L;
     public HashSet<BlockPos> linkedCondensers = new HashSet<>();
 
-    @SuppressWarnings("deprecation")
-    private void updateState() {
-        BlockState state = world.getBlockState(pos);
-        int filledState = (int)Math.floor(media / (mediaCap / 14.0));
-
-        if (filledState == state.get(MediaCondenser.FILLED)) return;
-
-        BlockState newState = state.with(MediaCondenser.FILLED, filledState);
-        world.setBlockState(pos, newState);
-        setCachedState(newState);
-    }
-
     public void save() {
-        updateState();
         markDirty();
         world.updateListeners(pos, getCachedState(), getCachedState(), Block.NOTIFY_ALL);
     }

@@ -30,8 +30,8 @@ public class BigChalkCenterRenderer implements BlockEntityRenderer<BigChalkCente
     private static final RenderLayer TEXTURE_alt = RenderLayer.getEntityCutoutNoCull(
         id("textures/block/chalk_big_alt.png")
     );
-    private static final float[] TEXTURE_main_size = {960f, 384f};
-    private static final float[] TEXTURE_main_sprite_size = {192f, 192f};
+    private static final float[] TEXTURE_main_size = {192f, 192f};
+    private static final float[] TEXTURE_main_sprite_size = {96f, 96f};
 
     public static final PatternColors UNPOWERED_PATTERN_COLORS = new PatternColors(0xFF_FCFAD2, 0xFF_8B69CA);
     public static final PatternColors POWERED_PATTERN_COLORS = new PatternColors(0xFF_FCFAD2, 0xFF_CD9EF0);
@@ -89,7 +89,7 @@ public class BigChalkCenterRenderer implements BlockEntityRenderer<BigChalkCente
         matrices.multiply(renderData.rotate(tickDelta));
         matrices.translate(-0.5f, -0.5f, -0.5f);
 
-        // 4 pronged arrows (connected together by circle in alt texture)
+        // outer spiky circle
         // AKA inner circle AKA spiky circle AKA inner spiky circle
         uv = getUVOfSprite(1);
         vc.vertex(posMat, -1f, y*2, -1f).color(255, 255, 255, 255).texture(uv[0], uv[1]).overlay(overlay).light(useLight).normal(normMat, 0f, 1f, 0f).next();
@@ -103,21 +103,12 @@ public class BigChalkCenterRenderer implements BlockEntityRenderer<BigChalkCente
         matrices.multiply(renderData.rotateInverse(tickDelta));
         matrices.translate(-0.5f, -0.5f, -0.5f);
 
-        // 4-point star
+        // inner spiky circle
         uv = getUVOfSprite(2);
         vc.vertex(posMat, -1f, y*3, -1f).color(255, 255, 255, 255).texture(uv[0], uv[1]).overlay(overlay).light(useLight).normal(normMat, 0f, 1f, 0f).next();
         vc.vertex(posMat, -1f, y*3, 2f).color(255, 255, 255, 255).texture(uv[0], uv[3]).overlay(overlay).light(useLight).normal(normMat, 0f, 1f, 0f).next();
         vc.vertex(posMat, 2f, y*3, 2f).color(255, 255, 255, 255).texture(uv[2], uv[3]).overlay(overlay).light(useLight).normal(normMat, 0f, 1f, 0f).next();
         vc.vertex(posMat, 2f, y*3, -1f).color(255, 255, 255, 255).texture(uv[2], uv[1]).overlay(overlay).light(useLight).normal(normMat, 0f, 1f, 0f).next();
-
-        // text
-        // it's rendered here despite being the (5+n)th sprite because it follows
-        // 4-point star's rot, and the hexagon and 6-point star do not obstruct it
-        uv = getUVOfSprite(5 + chalk.textVariant);
-        vc.vertex(posMat, -1f, y*4, -1f).color(255, 255, 255, 255).texture(uv[0], uv[1]).overlay(overlay).light(useLight).normal(normMat, 0f, 1f, 0f).next();
-        vc.vertex(posMat, -1f, y*4, 2f).color(255, 255, 255, 255).texture(uv[0], uv[3]).overlay(overlay).light(useLight).normal(normMat, 0f, 1f, 0f).next();
-        vc.vertex(posMat, 2f, y*4, 2f).color(255, 255, 255, 255).texture(uv[2], uv[3]).overlay(overlay).light(useLight).normal(normMat, 0f, 1f, 0f).next();
-        vc.vertex(posMat, 2f, y*4, -1f).color(255, 255, 255, 255).texture(uv[2], uv[1]).overlay(overlay).light(useLight).normal(normMat, 0f, 1f, 0f).next();
 
         matrices.translate(0f, halfT, 0f);
         matrices.translate(0.5f, 0.5f, 0.5f);
@@ -130,13 +121,6 @@ public class BigChalkCenterRenderer implements BlockEntityRenderer<BigChalkCente
         vc.vertex(posMat, -1f, y*5, 2f).color(255, 255, 255, 255).texture(uv[0], uv[3]).overlay(overlay).light(useLight).normal(normMat, 0f, 1f, 0f).next();
         vc.vertex(posMat, 2f, y*5, 2f).color(255, 255, 255, 255).texture(uv[2], uv[3]).overlay(overlay).light(useLight).normal(normMat, 0f, 1f, 0f).next();
         vc.vertex(posMat, 2f, y*5, -1f).color(255, 255, 255, 255).texture(uv[2], uv[1]).overlay(overlay).light(useLight).normal(normMat, 0f, 1f, 0f).next();
-
-        // 6-point star
-        uv = getUVOfSprite(4);
-        vc.vertex(posMat, -1f, y*6, -1f).color(255, 255, 255, 255).texture(uv[0], uv[1]).overlay(overlay).light(useLight).normal(normMat, 0f, 1f, 0f).next();
-        vc.vertex(posMat, -1f, y*6, 2f).color(255, 255, 255, 255).texture(uv[0], uv[3]).overlay(overlay).light(useLight).normal(normMat, 0f, 1f, 0f).next();
-        vc.vertex(posMat, 2f, y*6, 2f).color(255, 255, 255, 255).texture(uv[2], uv[3]).overlay(overlay).light(useLight).normal(normMat, 0f, 1f, 0f).next();
-        vc.vertex(posMat, 2f, y*6, -1f).color(255, 255, 255, 255).texture(uv[2], uv[1]).overlay(overlay).light(useLight).normal(normMat, 0f, 1f, 0f).next();
 
         if (chalk.getPattern() == null) {
             matrices.pop();

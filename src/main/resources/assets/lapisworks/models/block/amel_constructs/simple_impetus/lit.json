@@ -1,7 +1,12 @@
 {
     "parent": "lapisworks:block/amel_constructs/simple_impetus/unlit",
     "textures": {
-        "0": "lapisworks:block/amel_constructs/simple_impetus/lit",
-        "particle": "lapisworks:block/amel_constructs/simple_impetus/lit"
+        "down": "lapisworks:block/amel_constructs/simple_impetus/bottom_lit",
+        "east": "lapisworks:block/amel_constructs/simple_impetus/left_lit",
+        "north": "lapisworks:block/amel_constructs/simple_impetus/front_lit",
+        "particle": "hexcasting:block/slate",
+        "south": "lapisworks:block/amel_constructs/simple_impetus/back_lit",
+        "up": "lapisworks:block/amel_constructs/simple_impetus/top_lit",
+        "west": "lapisworks:block/amel_constructs/simple_impetus/right_lit"
     }
 }
