@@ -74,7 +74,7 @@ public class ChalkWithPatternScreen extends HandledScreen<ChalkWithPatternScreen
 
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
-        if (isInStaffGrid(mouseX, mouseY)) guiSpellcasting.mouseReleased(mouseX, mouseY, button);
+        guiSpellcasting.mouseReleased(mouseX, mouseY, button);
         return super.mouseReleased(mouseX, mouseY, button);
     }
 
