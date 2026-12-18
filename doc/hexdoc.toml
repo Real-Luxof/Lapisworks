@@ -46,12 +46,9 @@ missing = [
 "lapisworks:amel_constructs/diamond_sword" = { texture = "lapisworks:textures/item/amel_dsword_noanim.png" }
 "lapisworks:amel_constructs/iron_sword" = { texture = "lapisworks:textures/item/amel_isword_noanim.png" }
 "lapisworks:amel_constructs/gold_sword" = { texture = "lapisworks:textures/item/amel_gsword_noanim.png" }
-"lapisworks:energy_container" = { texture = "lapisworks:textures/item/energy_container.png" }
+"lapisworks:energy_container" = { texture = "lapisworks:textures/item/energy_container_3d.png" }
 "lapisworks:amethyst_stamp" = { texture = "lapisworks:textures/item/amethyst_stamp_3d.png" }
 # wtf?? whatever, at least it's never shown in the book.
-"lapisworks:amel_constructs/focus_necklace/1_worn" = { texture = "lapisworks:textures/item/focus_necklace_worn.png" }
-"lapisworks:amel_constructs/focus_necklace/2_worn" = { texture = "lapisworks:textures/item/focus_necklace2_worn.png" }
-"lapisworks:collar" = { texture = "lapisworks:textures/item/collar_3d.png" }
 
 [flags]
 "lapisworks:no_fulllapixical" = false

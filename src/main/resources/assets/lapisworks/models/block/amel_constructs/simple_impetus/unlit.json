@@ -1,35 +1,24 @@
 {
-	"credit": "Made with Blockbench",
-	"parent": "block/block",
-	"texture_size": [32, 32],
+	"parent": "block/cube",
 	"textures": {
-		"0": "lapisworks:block/amel_constructs/simple_impetus/unlit",
-		"particle": "lapisworks:block/amel_constructs/simple_impetus/unlit"
+		"down": "lapisworks:block/amel_constructs/simple_impetus/bottom_dim",
+		"east": "lapisworks:block/amel_constructs/simple_impetus/left_dim",
+		"north": "lapisworks:block/amel_constructs/simple_impetus/front_dim",
+		"particle": "hexcasting:block/slate",
+		"south": "lapisworks:block/amel_constructs/simple_impetus/back_dim",
+		"up": "lapisworks:block/amel_constructs/simple_impetus/top_dim",
+		"west": "lapisworks:block/amel_constructs/simple_impetus/right_dim"
 	},
-	"elements": [
-		{
-			"from": [0, 0, 0],
-			"to": [16, 16, 16],
-			"faces": {
-				"north": {"uv": [0, 0, 8, 8], "texture": "#0"},
-				"east": {"uv": [16, 0, 8, 8], "texture": "#0"},
-				"south": {"uv": [8, 8, 16, 16], "texture": "#0"},
-				"west": {"uv": [8, 0, 16, 8], "texture": "#0"},
-				"up": {"uv": [0, 8, 8, 16], "texture": "#0"},
-				"down": {"uv": [0, 16, 8, 8], "texture": "#0"}
-			}
-		}
-	],
 	"display": {
 		"thirdperson_righthand": {
 			"rotation": [0, 150, 0],
-			"translation": [0, 3, 0],
-			"scale": [0.5, 0.5, 0.5]
+			"translation": [0, 2.5, 0],
+			"scale": [0.375, 0.375, 0.375]
 		},
 		"thirdperson_lefthand": {
 			"rotation": [0, 150, 0],
-			"translation": [0, 3, 0],
-			"scale": [0.5, 0.5, 0.5]
+			"translation": [0, 2.5, 0],
+			"scale": [0.375, 0.375, 0.375]
 		},
 		"firstperson_righthand": {
 			"rotation": [-40, 150, 0],
@@ -39,9 +28,6 @@
 		"firstperson_lefthand": {
 			"rotation": [-40, 150, 0],
 			"translation": [0, 2, 0],
-			"scale": [0.5, 0.5, 0.5]
-		},
-		"ground": {
 			"scale": [0.5, 0.5, 0.5]
 		},
 		"gui": {
