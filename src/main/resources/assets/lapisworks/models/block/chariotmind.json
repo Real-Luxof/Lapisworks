@@ -3,7 +3,7 @@
 	"parent": "block/block",
 	"textures": {
 		"4": "lapisworks:block/chariotmind",
-		"particle": "lapisworks:block/mind/glass"
+		"particle": "hexcasting:block/slate"
 	},
 	"elements": [
 		{
